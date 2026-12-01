@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PesertaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TiketController;
+use App\Http\Controllers\SpeakerController;
 
 // Halaman login untuk pengguna yang belum login.
 Route::middleware('guest')->group(function () {
@@ -46,4 +47,12 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+    // === FITUR PEMBICARA / SPEAKER (NASTITI) ===
+    Route::resource('speaker', SpeakerController::class)
+        ->except(['destroy'])
+        ->middleware('role:admin,petugas');
+
+    Route::delete('/speaker/{speaker}', [SpeakerController::class, 'destroy'])
+        ->middleware('role:admin')
+        ->name('speaker.destroy');  
 });
