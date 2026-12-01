@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\Api\EventApiController;
+use Illuminate\Support\Facades\Route;
+
+// Endpoint REST API Master Event (Tanpa Login)
+Route::apiResource('events', EventApiController::class);
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
