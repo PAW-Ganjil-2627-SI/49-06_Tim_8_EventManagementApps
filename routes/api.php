@@ -11,7 +11,9 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::apiResource('events', EventApiController::class);
-Route::apiResource('speakers', SpeakerApiController::class);
-Route::apiResource('tiket', TiketApiController::class);
-Route::apiResource('peserta', PesertaApiController::class);
+Route::name('api.')->group(function () {
+    Route::apiResource('events', EventApiController::class);
+    Route::apiResource('speakers', SpeakerApiController::class);
+    Route::apiResource('tiket', TiketApiController::class);
+    Route::apiResource('peserta', PesertaApiController::class);
+});
