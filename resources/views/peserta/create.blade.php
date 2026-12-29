@@ -1,55 +1,54 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Peserta - Sistem Pengelolaan Event & Workshop</title>
+@extends('layouts.app')
+
+@section('title', 'Tambah Peserta - Sistem Pengelolaan Event & Workshop')
+
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/peserta.css') }}">
-</head>
-<body>
-    @include('partials.navbar')
+@endpush
 
-    <header class="navbar">
-        <div class="logo">Sistem Pengelolaan Event & Workshop</div>
-        <nav class="nav-links">
-            <a href="{{ route('peserta.index') }}">Daftar Peserta</a>
-            <a href="{{ route('peserta.create') }}" class="active">Tambah Peserta</a>
-        </nav>
-    </header>
-
-    <main class="container">
-        <div class="header-section">
-            <h2>Formulir Biodata Peserta Baru</h2>
+@section('content')
+    <div class="page-header">
+        <div>
+            <h1>Formulir Biodata Peserta Baru</h1>
+            <p>Lengkapi data diri dan kontak peserta kegiatan.</p>
         </div>
+        <a href="{{ route('peserta.index') }}" class="btn btn-secondary">&larr; Kembali ke Daftar Peserta</a>
+    </div>
 
-        <form action="{{ route('peserta.store') }}" method="POST" class="form-card">
+    @if ($errors->any())
+        <div class="alert-error">{{ $errors->first() }}</div>
+    @endif
+
+    <div class="peserta-card">
+        <form action="{{ route('peserta.store') }}" method="POST">
             @csrf
-            <div class="form-group">
-                <label>Nama Lengkap (Profil Peserta)</label>
-                <input type="text" name="nama_lengkap" placeholder="Masukkan nama lengkap" required>
+
+            <div class="peserta-form-grid">
+                <div class="peserta-form-group">
+                    <label for="nama_lengkap">Nama Lengkap (Profil Peserta)</label>
+                    <input type="text" id="nama_lengkap" name="nama_lengkap" value="{{ old('nama_lengkap') }}" placeholder="Masukkan nama lengkap" required>
+                </div>
+
+                <div class="peserta-form-group">
+                    <label for="instansi">Asal Instansi / Kampus</label>
+                    <input type="text" id="instansi" name="instansi" value="{{ old('instansi') }}" placeholder="Contoh: Universitas Telkom" required>
+                </div>
+
+                <div class="peserta-form-group">
+                    <label for="nomor_kontak">Nomor Kontak (WhatsApp)</label>
+                    <input type="text" id="nomor_kontak" name="nomor_kontak" value="{{ old('nomor_kontak') }}" placeholder="Contoh: 08123456789" required>
+                </div>
+
+                <div class="peserta-form-group">
+                    <label for="email">Email Aktif</label>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="contoh@email.com" required>
+                </div>
             </div>
 
-            <div class="form-group">
-                <label>Asal Instansi / Kampus</label>
-                <input type="text" name="instansi" placeholder="Contoh: Universitas Telkom" required>
-            </div>
-
-            <div class="form-group">
-                <label>Nomor Kontak (WhatsApp)</label>
-                <input type="text" name="nomor_kontak" placeholder="Contoh: 08123456789" required>
-            </div>
-
-            <div class="form-group">
-                <label>Email Aktif</label>
-                <input type="email" name="email" placeholder="contoh@email.com" required>
-            </div>
-
-            <div class="form-actions">
+            <div class="peserta-form-actions">
                 <button type="submit" class="btn btn-primary">Simpan Biodata</button>
-                <a href="{{ route('peserta.index') }}" class="btn btn-secondary">Batal</a>
+                <a href="{{ route('peserta.index') }}" class="btn btn-light">Batal</a>
             </div>
         </form>
-    </main>
-
-</body>
-</html>
+    </div>
+@endsection

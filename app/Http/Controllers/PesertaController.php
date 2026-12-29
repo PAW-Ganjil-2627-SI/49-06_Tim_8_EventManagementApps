@@ -20,17 +20,16 @@ class PesertaController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'nama_lengkap' => 'required',
-            'instansi'     => 'required',
-            'nomor_kontak' => 'required',
-            'email'        => 'required|email',
+        $validated = $request->validate([
+            'nama_lengkap' => 'required|string|max:255',
+            'instansi'     => 'required|string|max:255',
+            'nomor_kontak' => 'required|string|max:20',
+            'email'        => 'required|email|unique:peserta,email',
         ]);
 
-        Peserta::create($request->all());
+        Peserta::create($validated);
 
-        return redirect()->route('peserta.index')
-            ->with('success', 'Data peserta berhasil ditambahkan.');
+        return redirect()->route('peserta.index')->with('success', 'Data peserta berhasil ditambahkan.');
     }
 
     public function edit(Peserta $peserta)
@@ -40,24 +39,21 @@ class PesertaController extends Controller
 
     public function update(Request $request, Peserta $peserta)
     {
-        $request->validate([
-            'nama_lengkap' => 'required',
-            'instansi'     => 'required',
-            'nomor_kontak' => 'required',
-            'email'        => 'required|email',
+        $validated = $request->validate([
+            'nama_lengkap' => 'required|string|max:255',
+            'instansi'     => 'required|string|max:255',
+            'nomor_kontak' => 'required|string|max:20',
+            'email'        => 'required|email|unique:peserta,email,' . $peserta->id,
         ]);
 
-        $peserta->update($request->all());
+        $peserta->update($validated);
 
-        return redirect()->route('peserta.index')
-            ->with('success', 'Data peserta berhasil diubah.');
+        return redirect()->route('peserta.index')->with('success', 'Data peserta berhasil diperbarui.');
     }
 
     public function destroy(Peserta $peserta)
     {
         $peserta->delete();
-
-        return redirect()->route('peserta.index')
-            ->with('success', 'Data peserta berhasil dihapus.');
+        return redirect()->route('peserta.index')->with('success', 'Data peserta berhasil dihapus.');
     }
 }

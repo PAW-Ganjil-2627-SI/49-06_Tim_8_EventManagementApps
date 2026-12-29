@@ -1,65 +1,72 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modul Tiket & Kategori - Profil</title>
+@extends('layouts.app')
+
+@section('title', 'Informasi Tiket & Kategori Event')
+
+@push('styles')
     <link rel="stylesheet" href="{{ asset('css/tiket.css') }}">
-</head>
-<body style="flex-direction: column; align-items: center; padding-top: 0;">
-    @include('partials.navbar')
-    <div class="container">
-        <div class="card">
-            <div class="profile-header">
-                <span class="system-tag">Sistem Manajemen Event</span>
-                <div class="profile-title">
-                    <h1>Modul Tiket & Kategori</h1>
-                </div>
-            </div>
+@endpush
 
-            <div class="grid-info">
-                <div class="info-item">
-                    <label>Nama</label>
-                    <span>Muhammad Revaldi</span>
-                </div>
-                <div class="info-item">
-                    <label>NIM</label>
-                    <span>102022500014</span>
-                </div>
-                <div class="info-item">
-                    <label>Kelas</label>
-                    <span>SI-49-06</span>
-                </div>
-                <div class="info-item">
-                    <label>Kelompok</label>
-                    <span>Kelompok 8</span>
-                </div>
-                <div class="info-item">
-                    <label>Modul</label>
-                    <span>Tiket & Kategori</span>
-                </div>
-            </div>
-        </div>
-
+@section('content')
+    <div class="page-header">
         <div>
-            <h3 style="color: #ffffff; margin-bottom: 1rem;">Ringkasan Modul</h3>
-            <div class="summary-cards-grid">
-                <div class="summary-card-item">
-                    <label>Total Kategori Tiket</label>
-                    <div class="big-value">3 Tipe</div>
-                    <div class="sub-value">Early Bird, Regular, VIP</div>
+            <h1>Kategori &amp; Harga Tiket Event</h1>
+            <p>Pilih kategori tiket yang sesuai dengan kebutuhan Anda untuk menghadiri workshop dan seminar kami.</p>
+        </div>
+    </div>
+
+    <div class="tiket-grid">
+        <!-- Paket Early Bird -->
+        <div class="tiket-package-card">
+            <div>
+                <div class="tiket-package-header">
+                    <h3 class="tiket-package-title">Early Bird</h3>
                 </div>
-                <div class="summary-card-item">
-                    <label>Total Kuota Dialokasikan</label>
-                    <div class="big-value">850 Kursi</div>
-                    <div class="sub-value">Tersedia untuk penjualan</div>
-                </div>
+                <div class="tiket-price">Rp 150.000</div>
+                <ul class="benefit-list">
+                    <li>Akses Seluruh Sesi Workshop</li>
+                    <li>E-Sertifikat Kehadiran</li>
+                    <li>Modul &amp; Materi Pembicara</li>
+                    <li>Kuota Terbatas (50 Kursi)</li>
+                </ul>
             </div>
         </div>
 
-        <a href="{{ route('tiket.kelola') }}" class="btn btn-block">
-            Lanjutkan Memilih Tiket →
-        </a>
+        <!-- Paket Regular -->
+        <div class="tiket-package-card featured">
+            <div>
+                <div class="tiket-package-header">
+                    <h3 class="tiket-package-title">Regular</h3>
+                </div>
+                <div class="tiket-price">Rp 250.000</div>
+                <ul class="benefit-list">
+                    <li>Akses Seluruh Sesi Workshop</li>
+                    <li>E-Sertifikat Kehadiran</li>
+                    <li>Modul &amp; Materi Pembicara</li>
+                    <li>Goodie Bag &amp; Merchandise</li>
+                    <li>Makan Siang &amp; Snack</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Paket VIP -->
+        <div class="tiket-package-card">
+            <div>
+                <div class="tiket-package-header">
+                    <h3 class="tiket-package-title">VIP Pass</h3>
+                </div>
+                <div class="tiket-price">Rp 500.000</div>
+                <ul class="benefit-list">
+                    <li>Tempat Duduk Baris Depan</li>
+                    <li>Meet &amp; Greet Pembicara</li>
+                    <li>E-Sertifikat Spesial VIP</li>
+                    <li>Exclusive VIP Merchandise</li>
+                    <li>Makan Siang VIP &amp; Lounge</li>
+                </ul>
+            </div>
+        </div>
     </div>
-</body>
-</html>
+
+    <div class="tiket-cta">
+        <a href="{{ route('tiket.kelola') }}" class="btn btn-primary">Lanjut Memilih Tiket &rarr;</a>
+    </div>
+@endsection

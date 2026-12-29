@@ -17,8 +17,8 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email'    => ['required', 'email'],
-            'password' => ['required'],
+            'email'    => 'required|email',
+            'password' => 'required',
         ]);
 
         if (Auth::attempt($credentials)) {
@@ -37,18 +37,17 @@ class AuthController extends Controller
             Auth::logout();
             request()->session()->invalidate();
             request()->session()->regenerateToken();
-            return redirect()->route('speakers.index');
+            return redirect()->route('login');
         }
 
         $user = User::where('role', $role)->first();
         if ($user) {
             Auth::login($user);
+            request()->session()->regenerate();
             return redirect()->route('events.index');
         }
 
-        return redirect()->route('login')->withErrors([
-            'email' => "User dengan role {$role} tidak ditemukan. Jalankan php artisan db:seed terlebih dahulu.",
-        ]);
+        return redirect()->route('login')->withErrors(['msg' => 'Role tidak ditemukan.']);
     }
 
     public function showRegisterForm()
@@ -59,30 +58,27 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'nama'     => 'required|string|max:255',
+            'email'    => 'required|email|unique:users,email',
+            'password' => 'required|min:6|confirmed',
         ]);
 
         $user = User::create([
-            'nama'     => $validated['name'],
+            'nama'     => $validated['nama'],
             'email'    => $validated['email'],
             'password' => Hash::make($validated['password']),
             'role'     => 'staff',
         ]);
 
         Auth::login($user);
-
         return redirect()->route('events.index');
     }
 
     public function logout(Request $request)
     {
         Auth::logout();
-        if ($request->hasSession()) {
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-        }
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
         return redirect()->route('login');
     }
 }

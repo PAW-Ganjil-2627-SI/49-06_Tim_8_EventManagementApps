@@ -23,7 +23,7 @@ class PesertaApiController extends Controller
             'nama_lengkap' => 'required|string|max:255',
             'instansi'     => 'required|string|max:255',
             'nomor_kontak' => 'required|string|max:20',
-            'email'        => 'required|email',
+            'email'        => 'required|email|unique:peserta,email',
         ]);
 
         $peserta = Peserta::create($validated);
@@ -61,7 +61,7 @@ class PesertaApiController extends Controller
             'nama_lengkap' => 'sometimes|required|string|max:255',
             'instansi'     => 'sometimes|required|string|max:255',
             'nomor_kontak' => 'sometimes|required|string|max:20',
-            'email'        => 'sometimes|required|email',
+            'email'        => 'sometimes|required|email|unique:peserta,email,' . $peserta->id,
         ]);
 
         $peserta->update($validated);

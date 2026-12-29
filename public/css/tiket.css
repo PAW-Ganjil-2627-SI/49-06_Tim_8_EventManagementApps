@@ -1,241 +1,183 @@
-:root {
-    --bg-main: #181e29;         
-    --header-bg: #2a3444;       
-    --card-bg: #ffffff;         
-    --text-primary: #1e293b;    
-    --text-secondary: #64748b;  
-    --border-color: #e2e8f0;    
-    --accent: #3b82f6;          
-    --accent-hover: #2563eb;    
-    --success: #10b981;         
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-body {
-    background-color: var(--bg-main);
-    color: var(--text-primary);
-    display: flex;
-    justify-content: center;
-    padding: 2rem 1rem;
-    min-height: 100vh;
-}
-
-.container {
-    width: 100%;
-    max-width: 900px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.navbar-dark {
-    background: var(--header-bg);
-    color: #f8fafc;
-    padding: 1.25rem 1.5rem;
-    border-radius: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border: 1px solid #374151;
-}
-
-.card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 1.75rem;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
-    color: var(--text-primary);
-}
-
-.profile-header {
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 1rem;
-    margin-bottom: 1.25rem;
-}
-
-.system-tag {
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--accent);
-    background: rgba(59, 130, 246, 0.12);
-    padding: 0.25rem 0.6rem;
-    border-radius: 4px;
-    display: inline-block;
-    margin-bottom: 0.5rem;
-}
-
-.profile-title h1 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    color: var(--text-primary);
-}
-
-.grid-info {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 1rem;
-    background: #f8fafc;
-    padding: 1rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-}
-
-.info-item label {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-secondary);
-    display: block;
-    margin-bottom: 0.25rem;
-}
-
-.info-item span {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.summary-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1rem;
-}
-
-.summary-card-item {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 1.5rem;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-.summary-card-item label {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    display: block;
-    margin-bottom: 0.5rem;
-}
-
-.summary-card-item .big-value {
-    font-size: 1.75rem;
-    font-weight: 800;
-    color: var(--text-primary);
-    margin-bottom: 0.25rem;
-}
-
-.summary-card-item .sub-value {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--accent);
-    color: #ffffff;
-    padding: 0.65rem 1.25rem;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
-
-.btn:hover {
-    background-color: var(--accent-hover);
-}
-
-.btn-block {
-    width: 100%;
-    margin-top: 1rem;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-}
-
-.form-group label {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    font-weight: 600;
-}
-
-.form-control {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 0.7rem;
-    color: var(--text-primary);
-    font-size: 0.95rem;
-}
-
-.form-control:focus {
-    outline: none;
-    border-color: var(--accent);
+.tiket-card-panel {
     background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    margin-bottom: 20px;
 }
 
-select.form-control option {
-    background-color: #ffffff;
-    color: var(--text-primary);
+.tiket-card-panel h2,
+.tiket-card-panel h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 14px;
 }
 
-.ticket-grid {
+/* ==================== GRID KARTU PAKET TIKET ==================== */
+.tiket-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.25rem;
-    margin-top: 1rem;
+    gap: 18px;
 }
 
-.ticket-card {
-    background: #f8fafc;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 1.25rem;
+.tiket-package-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 }
 
-.ticket-price {
-    font-size: 1.5rem;
+.tiket-package-card.featured {
+    border: 2px solid #2563eb;
+}
+
+.tiket-package-header {
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.tiket-package-title {
+    font-size: 18px;
     font-weight: 700;
-    margin: 0.5rem 0;
-    color: var(--success);
+    color: #0f172a;
+}
+
+.tiket-package-card.featured .tiket-package-title {
+    color: #2563eb;
+}
+
+.tiket-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: #2563eb;
+    margin: 8px 0;
+}
+
+.tiket-quota {
+    display: inline-block;
+    font-size: 13px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 12px;
 }
 
 .benefit-list {
     list-style: none;
-    margin: 1rem 0 0 0;
+    padding: 0;
+    margin: 8px 0 0 0;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 8px;
 }
 
 .benefit-list li {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+    font-size: 14px;
+    color: #475569;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 8px;
 }
 
 .benefit-list li::before {
-    content: "✓";
-    color: var(--success);
-    font-weight: bold;
+    content: "\2713";
+    color: #16a34a;
+    font-weight: 700;
+}
+
+.tiket-cta {
+    text-align: center;
+    margin-top: 24px;
+}
+
+/* ==================== FORM PEMESANAN TIKET ==================== */
+.tiket-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.tiket-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.tiket-form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.tiket-form-group input,
+.tiket-form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.tiket-form-group input[readonly] {
+    background: #f8fafc;
+    color: #475569;
+}
+
+.tiket-form-group input:focus,
+.tiket-form-group select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ==================== TABEL DAFTAR PEMESANAN ==================== */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tiket-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 520px;
+}
+
+.tiket-table th,
+.tiket-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.tiket-table th {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 700;
+}
+
+.tiket-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.no-access-text {
+    color: #94a3b8;
+    font-size: 13px;
+    font-style: italic;
 }

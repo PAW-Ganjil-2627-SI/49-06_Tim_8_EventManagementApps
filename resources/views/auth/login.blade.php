@@ -1,49 +1,45 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Sistem Pengelolaan Event & Workshop</title>
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
-</head>
-<body>
-    @include('partials.navbar')
+@extends('layouts.app')
 
-    <header class="main-header">
-        <h1>Sistem Pengelolaan Event & Workshop</h1>
-        <p>Silakan masuk untuk mengakses 4 modul terintegrasi (Kelompok 8 - SI-49-06)</p>
-    </header>
+@section('title', 'Login - Sistem Pengelolaan Event & Workshop')
 
-    <main class="container" style="max-width: 480px;">
-        <section class="form-card">
-            <h2 style="margin-bottom: 10px;">Login Akun</h2>
-            <p class="subtitle" style="margin-bottom: 18px;">Gunakan email & password terdaftar untuk masuk.</p>
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+@endpush
 
-            @if ($errors->any())
-                <div style="background: #fee2e2; color: #b91c1c; padding: 10px 14px; border-radius: 6px; margin-bottom: 15px; font-size: 13px;">
-                    {{ $errors->first() }}
-                </div>
-            @endif
+@section('content')
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h2>Login Akun</h2>
+        <p class="auth-sub">Gunakan email &amp; password terdaftar untuk mengakses 4 modul.</p>
 
-            <form action="{{ route('login.process') }}" method="POST">
-                @csrf
-                <div class="form-group" style="margin-bottom: 14px;">
-                    <label>Email</label>
-                    <input type="email" name="email" value="{{ old('email') }}" placeholder="admin@gmail.com" required autofocus>
-                </div>
+        @if ($errors->any())
+            <div class="alert-error">{{ $errors->first() }}</div>
+        @endif
 
-                <div class="form-group" style="margin-bottom: 18px;">
-                    <label>Password</label>
-                    <input type="password" name="password" placeholder="password123" required>
-                </div>
-
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk</button>
-            </form>
-
-            <div style="text-align: center; margin-top: 14px; font-size: 13px; color: #64748b;">
-                Belum punya akun? <a href="{{ route('register') }}" style="color: #2563eb; font-weight: bold;">Daftar di sini</a>
+        <form action="{{ route('login.process') }}" method="POST">
+            @csrf
+            <div class="auth-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="admin@gmail.com" required autofocus>
             </div>
-        </section>
-    </main>
-</body>
-</html>
+
+            <div class="auth-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="password123" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+        </form>
+
+        <div class="auth-links">
+            Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a>
+        </div>
+
+        <div class="auth-links" style="margin-top: 8px;">
+            <a href="{{ route('speakers.index') }}" style="color: #475569; font-weight: 500;">
+                Lanjut sebagai Guest (Lihat Pembicara &amp; Tiket)
+            </a>
+        </div>
+    </div>
+</div>
+@endsection

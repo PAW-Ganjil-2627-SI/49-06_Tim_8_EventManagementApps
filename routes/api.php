@@ -11,6 +11,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
+// Tambahkan prefix nama 'api.' agar nama rute API tidak menimpa rute web Blade
 Route::name('api.')->group(function () {
     Route::apiResource('events', EventApiController::class);
     Route::apiResource('speakers', SpeakerApiController::class);

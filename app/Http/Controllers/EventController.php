@@ -20,17 +20,17 @@ class EventController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'judul'     => 'required',
-            'kategori'  => 'required',
-            'durasi'    => 'required',
-            'deskripsi' => 'required',
-            'materi'    => 'required',
+        $validated = $request->validate([
+            'judul'     => 'required|string|max:255',
+            'kategori'  => 'required|string|max:100',
+            'durasi'    => 'required|string|max:100',
+            'deskripsi' => 'required|string',
+            'materi'    => 'required|string',
         ]);
 
-        Event::create($request->all());
+        Event::create($validated);
 
-        return redirect()->route('events.index')->with('success', 'Event berhasil ditambahkan!');
+        return redirect()->route('events.index')->with('success', 'Event berhasil ditambahkan.');
     }
 
     public function edit(Event $event)
@@ -40,23 +40,22 @@ class EventController extends Controller
 
     public function update(Request $request, Event $event)
     {
-        $request->validate([
-            'judul'     => 'required',
-            'kategori'  => 'required',
-            'durasi'    => 'required',
-            'deskripsi' => 'required',
-            'materi'    => 'required',
+        $validated = $request->validate([
+            'judul'     => 'required|string|max:255',
+            'kategori'  => 'required|string|max:100',
+            'durasi'    => 'required|string|max:100',
+            'deskripsi' => 'required|string',
+            'materi'    => 'required|string',
         ]);
 
-        $event->update($request->all());
+        $event->update($validated);
 
-        return redirect()->route('events.index')->with('success', 'Event berhasil diperbarui!');
+        return redirect()->route('events.index')->with('success', 'Event berhasil diperbarui.');
     }
 
     public function destroy(Event $event)
     {
         $event->delete();
-
-        return redirect()->route('events.index')->with('success', 'Event berhasil dihapus!');
+        return redirect()->route('events.index')->with('success', 'Event berhasil dihapus.');
     }
 }

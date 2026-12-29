@@ -10,95 +10,75 @@ class EventApiController extends Controller
 {
     public function index()
     {
-        $events = Event::all();
         return response()->json([
-            'status' => 'success',
+            'status'  => 'success',
             'message' => 'Daftar semua event berhasil diambil',
-            'data' => $events
-        ], 200);
-    }
-
-    public function show($id)
-    {
-        $event = Event::find($id);
-
-        if (!$event) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Data event tidak ditemukan'
-            ], 404);
-        }
-
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Detail event berhasil diambil',
-            'data' => $event
+            'data'    => Event::all(),
         ], 200);
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'judul' => 'required|string|max:255',
-            'kategori' => 'required|string|max:100',
+            'judul'     => 'required|string|max:255',
+            'kategori'  => 'required|string|max:100',
+            'durasi'    => 'required|string|max:100',
             'deskripsi' => 'required|string',
-            'materi' => 'required|string',
-            'durasi' => 'required|integer',
+            'materi'    => 'required|string',
         ]);
 
         $event = Event::create($validated);
 
         return response()->json([
-            'status' => 'success',
+            'status'  => 'success',
             'message' => 'Event baru berhasil ditambahkan',
-            'data' => $event
+            'data'    => $event,
         ], 201);
+    }
+
+    public function show($id)
+    {
+        $event = Event::find($id);
+        if (!$event) {
+            return response()->json(['status' => 'error', 'message' => 'Data event tidak ditemukan'], 404);
+        }
+
+        return response()->json(['status' => 'success', 'data' => $event], 200);
     }
 
     public function update(Request $request, $id)
     {
         $event = Event::find($id);
-
         if (!$event) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Data event tidak ditemukan'
-            ], 404);
+            return response()->json(['status' => 'error', 'message' => 'Data event tidak ditemukan'], 404);
         }
 
         $validated = $request->validate([
-            'judul' => 'sometimes|required|string|max:255',
-            'kategori' => 'sometimes|required|string|max:100',
+            'judul'     => 'sometimes|required|string|max:255',
+            'kategori'  => 'sometimes|required|string|max:100',
+            'durasi'    => 'sometimes|required|string|max:100',
             'deskripsi' => 'sometimes|required|string',
-            'materi' => 'sometimes|required|string',
-            'durasi' => 'sometimes|required|integer',
+            'materi'    => 'sometimes|required|string',
         ]);
 
         $event->update($validated);
 
         return response()->json([
-            'status' => 'success',
+            'status'  => 'success',
             'message' => 'Data event berhasil diperbarui',
-            'data' => $event
+            'data'    => $event,
         ], 200);
     }
 
     public function destroy($id)
     {
         $event = Event::find($id);
-
         if (!$event) {
-            return response()->json([
-                'status' => 'error',
-                'message' => 'Data event tidak ditemukan'
-            ], 404);
+            return response()->json(['status' => 'error', 'message' => 'Data event tidak ditemukan'], 404);
         }
 
         $event->delete();
 
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Data event berhasil dihapus'
-        ], 200);
+        return response()->json(['status' => 'success', 'message' => 'Data event berhasil dihapus'], 200);
     }
 }
