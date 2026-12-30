@@ -1,76 +1,65 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Event Baru - Laravel</title>
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
-</head>
-<body>
+@extends('layouts.app')
 
-    <header class="main-header">
-        <h1>Sistem Pengelolaan Event & Workshop</h1>
-        <p>Modul master event - pengelolaan agenda & informasi kegiatan</p>
-    </header>
+@section('title', 'Tambah Event Baru - Sistem Pengelolaan Event & Workshop')
 
-    <main class="container">
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/event.css') }}">
+@endpush
 
-        <section class="action-section">
-            <div>
-                <h2>Formulir Tambah Event Baru</h2>
-                <p class="subtitle">Isi rincian informasi event dan silabus materi kegiatan.</p>
+@section('content')
+    <div class="page-header">
+        <div>
+            <h1>Formulir Tambah Event Baru</h1>
+            <p>Isi rincian informasi event dan silabus materi kegiatan.</p>
+        </div>
+        <a href="{{ route('events.index') }}" class="btn btn-secondary">&larr; Kembali ke Daftar Event</a>
+    </div>
+
+    @if ($errors->any())
+        <div class="alert-error">{{ $errors->first() }}</div>
+    @endif
+
+    <div class="event-card">
+        <form action="{{ route('events.store') }}" method="POST">
+            @csrf
+
+            <div class="event-form-grid">
+                <div class="event-form-group full-width">
+                    <label for="judul">Judul Event <span class="required">*</span></label>
+                    <input type="text" id="judul" name="judul" value="{{ old('judul') }}" placeholder="Contoh: Bootcamp Laravel Web Development" required>
+                </div>
+
+                <div class="event-form-group">
+                    <label for="kategori">Kategori <span class="required">*</span></label>
+                    <select id="kategori" name="kategori" required>
+                        <option value="">-- Pilih Kategori --</option>
+                        <option value="Sports" {{ old('kategori') == 'Sports' ? 'selected' : '' }}>Sports</option>
+                        <option value="Technology" {{ old('kategori') == 'Technology' ? 'selected' : '' }}>Technology</option>
+                        <option value="Workshop" {{ old('kategori') == 'Workshop' ? 'selected' : '' }}>Workshop</option>
+                        <option value="Seminar" {{ old('kategori') == 'Seminar' ? 'selected' : '' }}>Seminar</option>
+                    </select>
+                </div>
+
+                <div class="event-form-group">
+                    <label for="durasi">Durasi Sesi <span class="required">*</span></label>
+                    <input type="text" id="durasi" name="durasi" value="{{ old('durasi') }}" placeholder="Contoh: 240 Menit" required>
+                </div>
+
+                <div class="event-form-group full-width">
+                    <label for="deskripsi">Deskripsi Event <span class="required">*</span></label>
+                    <textarea id="deskripsi" name="deskripsi" rows="3" placeholder="Jelaskan ringkasan agenda event..." required>{{ old('deskripsi') }}</textarea>
+                </div>
+
+                <div class="event-form-group full-width">
+                    <label for="materi">Materi / Silabus (Pisahkan dengan baris baru) <span class="required">*</span></label>
+                    <textarea id="materi" name="materi" rows="4" placeholder="1. Pengenalan Materi&#10;2. Studi Kasus&#10;3. Sesi Diskusi" required>{{ old('materi') }}</textarea>
+                </div>
             </div>
-            <a href="{{ route('events.index') }}" class="btn btn-secondary">← Kembali ke Daftar Event</a>
-        </section>
 
-        <section class="form-card">
-            <form action="{{ route('events.store') }}" method="POST">
-                @csrf
-                
-                <div class="form-grid">
-                    
-                    <div class="form-group full-width">
-                        <label for="judul">Judul Event <span class="required">*</span></label>
-                        <input type="text" id="judul" name="judul" placeholder="Contoh: Bootcamp Fans Manchester United ASEAN" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="kategori">Kategori <span class="required">*</span></label>
-                        <select id="kategori" name="kategori" required>
-                            <option value="">-- Pilih Kategori --</option>
-                            <option value="Sports">Sports</option>
-                            <option value="Technology">Technology</option>
-                            <option value="Workshop">Workshop</option>
-                            <option value="Seminar">Seminar</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="durasi">Durasi Sesi <span class="required">*</span></label>
-                        <input type="text" id="durasi" name="durasi" placeholder="Contoh: 240 Menit" required>
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="deskripsi">Deskripsi Event <span class="required">*</span></label>
-                        <textarea id="deskripsi" name="deskripsi" rows="3" placeholder="Jelaskan ringkasan agenda event..." required></textarea>
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="materi">Materi / Silabus (Pisahkan dengan baris baru) <span class="required">*</span></label>
-                        <textarea id="materi" name="materi" rows="3" placeholder="1. Sejarah & Tradisi&#10;2. Manajemen Promosi&#10;3. Sesi Diskusi" required></textarea>
-                    </div>
-
-                </div>
-
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-primary">Simpan Event</button>
-                    <button type="reset" class="btn btn-light">Reset Form</button>
-                </div>
-
-            </form>
-        </section>
-
-    </main>
-
-</body>
-</html>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan Event</button>
+                <button type="reset" class="btn btn-light">Reset Form</button>
+            </div>
+        </form>
+    </div>
+@endsection

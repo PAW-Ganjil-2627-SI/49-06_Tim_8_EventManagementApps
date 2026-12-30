@@ -1,32 +1,40 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Pembicara</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-</head>
-<body>
-    <header>
-        <h1>Profil Detail Narasumber</h1>
-    </header>
+@extends('layouts.app')
 
-    <main>
-        <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-            <h2>{{ $speaker->name }}</h2>
-            <hr style="margin: 1rem 0; border: 0; border-top: 1px solid #eee;">
-            <p><strong>Bidang Keahlian:</strong> {{ $speaker->expertise }}</p>
-            <p><strong>Riwayat Institusi:</strong> {{ $speaker->institution }}</p>
-            <p><strong>Tautan Portofolio:</strong> <a href="{{ $speaker->portfolio_link ?? '#' }}" target="_blank" style="color: #3498db;">{{ $speaker->portfolio_link ?? 'portfolio.example.com' }}</a></p>
-            
-            <div style="margin-top: 2rem;">
-                <a href="{{ route('speakers.index') }}" class="btn" style="background-color: #7f8c8d;">← Kembali ke Daftar Pembicara</a>
-            </div>
+@section('title', 'Detail Pembicara - Sistem Pengelolaan Event & Workshop')
+
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/speaker.css') }}">
+@endpush
+
+@section('content')
+    <div class="page-header">
+        <div>
+            <h1>Profil Detail Narasumber</h1>
+            <p>Informasi lengkap keahlian, institusi, dan portofolio pembicara.</p>
         </div>
-    </main>
+        <a href="{{ route('speakers.index') }}" class="btn btn-secondary">&larr; Kembali ke Daftar Pembicara</a>
+    </div>
 
-    <footer>
-        <p>Sistem Pengelolaan Event & Workshop - Tugas Pengembangan Aplikasi Web</p>
-    </footer>
-</body>
-</html>
+    <div class="speaker-panel">
+        <div class="speaker-detail-title">{{ $speaker->name }}</div>
+
+        <p class="speaker-detail-row">
+            <strong>Bidang Keahlian:</strong><br>
+            {{ $speaker->expertise }}
+        </p>
+
+        <p class="speaker-detail-row">
+            <strong>Riwayat Institusi:</strong><br>
+            {{ $speaker->institution }}
+        </p>
+
+        <p class="speaker-detail-row">
+            <strong>Tautan Portofolio:</strong><br>
+            @if ($speaker->portfolio_link)
+                <a href="{{ $speaker->portfolio_link }}" target="_blank" rel="noopener noreferrer">{{ $speaker->portfolio_link }}</a>
+            @else
+                <span style="color: #64748b;">Belum tersedia</span>
+            @endif
+        </p>
+    </div>
+@endsection

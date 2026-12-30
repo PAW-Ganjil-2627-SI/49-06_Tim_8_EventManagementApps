@@ -1,51 +1,52 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Pembicara Baru</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-</head>
-<body>
-    <header>
-        <h1>Tambah Narasumber Baru</h1>
-        <p>Sistem Pengelolaan Event & Workshop</p>
-    </header>
+@extends('layouts.app')
 
-    <main>
-        <div style="background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
-            <form action="{{ route('speakers.store') }}" method="POST">
-                @csrf
-                <div style="margin-bottom: 1rem;">
-                    <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Nama Lengkap & Gelar:</label>
-                    <input type="text" name="name" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
-                </div>
+@section('title', 'Tambah Pembicara Baru - Sistem Pengelolaan Event & Workshop')
 
-                <div style="margin-bottom: 1rem;">
-                    <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Bidang Keahlian:</label>
-                    <textarea name="expertise" rows="3" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;"></textarea>
-                </div>
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/speaker.css') }}">
+@endpush
 
-                <div style="margin-bottom: 1rem;">
-                    <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Institusi:</label>
-                    <input type="text" name="institution" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
-                </div>
-
-                <div style="margin-bottom: 1rem;">
-                    <label style="display: block; margin-bottom: 0.5rem; font-weight: bold;">Tautan Portofolio:</label>
-                    <input type="text" name="portfolio_link" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
-                </div>
-
-                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
-                    <button type="submit" class="btn" style="border: none; cursor: pointer;">Simpan Data</button>
-                    <a href="{{ route('speakers.index') }}" class="btn" style="background-color: #7f8c8d; text-align: center;">Batal</a>
-                </div>
-            </form>
+@section('content')
+    <div class="page-header">
+        <div>
+            <h1>Tambah Narasumber Baru</h1>
+            <p>Lengkapi biodata dan bidang keahlian pembicara.</p>
         </div>
-    </main>
+        <a href="{{ route('speakers.index') }}" class="btn btn-secondary">&larr; Kembali ke Daftar Pembicara</a>
+    </div>
 
-    <footer>
-        <p>Sistem Pengelolaan Event & Workshop - Tugas Pengembangan Aplikasi Web</p>
-    </footer>
-</body>
-</html>
+    @if ($errors->any())
+        <div class="alert-error">{{ $errors->first() }}</div>
+    @endif
+
+    <div class="speaker-panel">
+        <form action="{{ route('speakers.store') }}" method="POST">
+            @csrf
+
+            <div class="speaker-form-group">
+                <label for="name">Nama Lengkap &amp; Gelar</label>
+                <input type="text" id="name" name="name" value="{{ old('name') }}" required>
+            </div>
+
+            <div class="speaker-form-group">
+                <label for="expertise">Bidang Keahlian</label>
+                <textarea id="expertise" name="expertise" rows="3" required>{{ old('expertise') }}</textarea>
+            </div>
+
+            <div class="speaker-form-group">
+                <label for="institution">Institusi</label>
+                <input type="text" id="institution" name="institution" value="{{ old('institution') }}" required>
+            </div>
+
+            <div class="speaker-form-group">
+                <label for="portfolio_link">Tautan Portofolio</label>
+                <input type="text" id="portfolio_link" name="portfolio_link" value="{{ old('portfolio_link') }}" placeholder="https://...">
+            </div>
+
+            <div class="speaker-form-actions">
+                <button type="submit" class="btn btn-primary">Simpan Data</button>
+                <a href="{{ route('speakers.index') }}" class="btn btn-light">Batal</a>
+            </div>
+        </form>
+    </div>
+@endsection

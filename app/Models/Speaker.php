@@ -13,6 +13,6 @@ class Speaker extends Model
         'name',
         'expertise',
         'institution',
-        'portfolio_link'
+        'portfolio_link',
     ];
 }

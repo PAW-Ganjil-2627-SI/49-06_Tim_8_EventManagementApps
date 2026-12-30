@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->string('role')->default('staff'); // Kolom role (pilihan: 'admin' atau 'staff')
+            $table->string('role')->default('staff'); 
             $table->rememberToken();
             $table->timestamps();
         });
