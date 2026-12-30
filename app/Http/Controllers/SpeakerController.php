@@ -7,15 +7,20 @@ use Illuminate\Http\Request;
 
 class SpeakerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $speakers = Speaker::latest()->get();
-        return view('speakers.index', compact('speakers'));
+        $events= Event::orderBy ('title')->get();
+        $speakers = Speaker::with('event')
+            ->when($request->event_id,
+                fn($q, $id) => $q->where('event_id', $id))
+            ->get();
+        return view('speakers.index', compact('speakers','events'));
     }
 
     public function create()
     {
-        return view('speakers.create');
+         $event = Event::orderBy('title')->get();
+        return view('speakers.create', compact('events'));
     }
 
     public function store(Request $request)
@@ -38,9 +43,11 @@ class SpeakerController extends Controller
         return view('speakers.detail', compact('speaker'));
     }
 
-    public function edit(Speaker $speaker)
+    public function edit(Speaker $id)
     {
-        return view('speakers.edit', compact('speaker'));
+        $speaker = Speaker::findOrFail($id);
+        $events = Event::orderBy('title')->get();
+        return view('speakers.edit', compact('speaker', 'events'));
     }
 
     public function update(Request $request, Speaker $speaker)

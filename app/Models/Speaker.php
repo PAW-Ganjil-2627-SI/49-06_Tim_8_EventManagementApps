@@ -16,3 +16,7 @@ class Speaker extends Model
         'portfolio_link',
     ];
 }
+public function event()
+{
+    return $this->belongsTo(Event::class, 'event_id');
+}
