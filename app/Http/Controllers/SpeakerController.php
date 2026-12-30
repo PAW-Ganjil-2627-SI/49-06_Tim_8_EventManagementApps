@@ -9,8 +9,8 @@ class SpeakerController extends Controller
 {
     public function index()
     {
-        $speakers = Speaker::with('event')->latest()->get();
-        return view('speakers.index', compact('speakers', 'ringkasan'));
+        $speakers = Speaker::latest()->get();
+        return view('speakers.index', compact('speakers'));
     }
 
     public function create()

@@ -29,6 +29,18 @@
                     <input type="text" id="judul" name="judul" value="{{ old('judul') }}" placeholder="Contoh: Bootcamp Laravel Web Development" required>
                 </div>
 
+                <div class="event-form-group full-width">
+                    <label for="speaker_id">Pembicara Utama</label>
+                    <select id="speaker_id" name="speaker_id">
+                        <option value="">-- Pilih Pembicara Utama --</option>
+                        @foreach ($speakers as $speaker)
+                            <option value="{{ $speaker->id }}" {{ old('speaker_id') == $speaker->id ? 'selected' : '' }}>
+                                {{ $speaker->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
                 <div class="event-form-group">
                     <label for="kategori">Kategori <span class="required">*</span></label>
                     <select id="kategori" name="kategori" required>

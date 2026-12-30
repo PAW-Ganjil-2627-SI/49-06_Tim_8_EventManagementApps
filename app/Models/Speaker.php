@@ -15,4 +15,9 @@ class Speaker extends Model
         'institution',
         'portfolio_link',
     ];
+
+    public function events()
+    {
+        return $this->hasMany(Event::class);
+    }
 }

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Event - Sistem Pengelolaan Event & Workshop')
+@section('title', 'Master Event - Sistem Pengelolaan Event & Workshop')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/event.css') }}">
@@ -9,58 +9,103 @@
 @section('content')
     <div class="page-header">
         <div>
-            <h1>Formulir Edit Event</h1>
-            <p>Perbarui rincian informasi event dan silabus materi kegiatan.</p>
+            <h1>Daftar Event Terdaftar</h1>
+            <p>Menampilkan seluruh agenda event, materi, dan durasi sesi.</p>
         </div>
-        <a href="{{ route('events.index') }}" class="btn btn-secondary">&larr; Kembali ke Daftar Event</a>
+        <a href="{{ route('events.create') }}" class="btn btn-primary">+ Tambah Event Baru</a>
     </div>
 
-    @if ($errors->any())
-        <div class="alert-error">{{ $errors->first() }}</div>
+    @if (session('success'))
+        <div class="alert-success">{{ session('success') }}</div>
     @endif
 
+    <div class="event-card" style="margin-bottom: 20px;">
+        <h3 style="margin-bottom: 12px; font-size: 16px;">Ringkasan Jumlah Event per Pembicara</h3>
+        <div class="table-responsive">
+            <table class="event-table">
+                <thead>
+                    <tr>
+                        <th>Nama Pembicara</th>
+                        <th>Institusi</th>
+                        <th>Jumlah Event</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($ringkasan as $s)
+                        <tr>
+                            <td class="font-bold">{{ $s->name }}</td>
+                            <td>{{ $s->institution }}</td>
+                            <td>{{ $s->events_count }} Event</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: #64748b; padding: 16px;">
+                                Belum ada data pembicara.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
     <div class="event-card">
-        <form action="{{ route('events.update', $event->id) }}" method="POST">
-            @csrf
-            @method('PUT')
+        <div class="table-responsive">
+            <table class="event-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Judul Event</th>
+                        <th>Pembicara Utama</th>
+                        <th>Kategori</th>
+                        <th>Deskripsi Event</th>
+                        <th>Materi</th>
+                        <th>Durasi Sesi</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($events as $index => $event)
+                        @php
+                            $materi_list = array_filter(array_map('trim', explode("\n", $event->materi)));
+                        @endphp
+                        <tr>
+                            <td>{{ $index + 1 }}</td>
+                            <td class="font-bold">{{ $event->judul }}</td>
+                            <td>{{ $event->speaker->name ?? 'Belum ditentukan' }}</td>
+                            <td><span class="badge-category">{{ $event->kategori }}</span></td>
+                            <td>{{ $event->deskripsi }}</td>
+                            <td>
+                                <ul>
+                                    @foreach ($materi_list as $m)
+                                        <li>{{ $m }}</li>
+                                    @endforeach
+                                </ul>
+                            </td>
+                            <td>{{ $event->durasi }}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="{{ route('events.edit', $event->id) }}" class="btn btn-warning btn-sm">Edit</a>
 
-            <div class="event-form-grid">
-                <div class="event-form-group full-width">
-                    <label for="judul">Judul Event <span class="required">*</span></label>
-                    <input type="text" id="judul" name="judul" value="{{ old('judul', $event->judul) }}" required>
-                </div>
-
-                <div class="event-form-group">
-                    <label for="kategori">Kategori <span class="required">*</span></label>
-                    <select id="kategori" name="kategori" required>
-                        <option value="">-- Pilih Kategori --</option>
-                        <option value="Sports" {{ old('kategori', $event->kategori) == 'Sports' ? 'selected' : '' }}>Sports</option>
-                        <option value="Technology" {{ old('kategori', $event->kategori) == 'Technology' ? 'selected' : '' }}>Technology</option>
-                        <option value="Workshop" {{ old('kategori', $event->kategori) == 'Workshop' ? 'selected' : '' }}>Workshop</option>
-                        <option value="Seminar" {{ old('kategori', $event->kategori) == 'Seminar' ? 'selected' : '' }}>Seminar</option>
-                    </select>
-                </div>
-
-                <div class="event-form-group">
-                    <label for="durasi">Durasi Sesi <span class="required">*</span></label>
-                    <input type="text" id="durasi" name="durasi" value="{{ old('durasi', $event->durasi) }}" required>
-                </div>
-
-                <div class="event-form-group full-width">
-                    <label for="deskripsi">Deskripsi Event <span class="required">*</span></label>
-                    <textarea id="deskripsi" name="deskripsi" rows="3" required>{{ old('deskripsi', $event->deskripsi) }}</textarea>
-                </div>
-
-                <div class="event-form-group full-width">
-                    <label for="materi">Materi / Silabus (Pisahkan dengan baris baru) <span class="required">*</span></label>
-                    <textarea id="materi" name="materi" rows="4" required>{{ old('materi', $event->materi) }}</textarea>
-                </div>
-            </div>
-
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Update Event</button>
-                <a href="{{ route('events.index') }}" class="btn btn-light">Batal</a>
-            </div>
-        </form>
+                                    @if (auth()->check() && auth()->user()->role == 'admin')
+                                        <form action="{{ route('events.destroy', $event->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus event ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                                        </form>
+                                    @endif
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="8" style="text-align: center; color: #64748b; padding: 24px;">
+                                Belum ada data event di database.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 @endsection

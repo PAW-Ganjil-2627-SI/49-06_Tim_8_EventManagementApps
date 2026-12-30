@@ -3,29 +3,34 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\Speaker;
 use Illuminate\Http\Request;
 
 class EventController extends Controller
 {
     public function index()
     {
-        $events = Event::latest()->get();
-        return view('events.index', compact('events'));
+        $events = Event::with('speaker')->latest()->get();
+        $ringkasan = Speaker::withCount('events')->orderByDesc('events_count')->get();
+
+        return view('events.index', compact('events', 'ringkasan'));
     }
 
     public function create()
     {
-        return view('events.create');
+        $speakers = Speaker::all();
+        return view('events.create', compact('speakers'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'judul'     => 'required|string|max:255',
-            'kategori'  => 'required|string|max:100',
-            'durasi'    => 'required|string|max:100',
-            'deskripsi' => 'required|string',
-            'materi'    => 'required|string',
+            'speaker_id' => 'nullable|exists:speakers,id',
+            'judul'      => 'required|string|max:255',
+            'kategori'   => 'required|string|max:100',
+            'durasi'     => 'required|string|max:100',
+            'deskripsi'  => 'required|string',
+            'materi'     => 'required|string',
         ]);
 
         Event::create($validated);
@@ -35,17 +40,19 @@ class EventController extends Controller
 
     public function edit(Event $event)
     {
-        return view('events.edit', compact('event'));
+        $speakers = Speaker::all();
+        return view('events.edit', compact('event', 'speakers'));
     }
 
     public function update(Request $request, Event $event)
     {
         $validated = $request->validate([
-            'judul'     => 'required|string|max:255',
-            'kategori'  => 'required|string|max:100',
-            'durasi'    => 'required|string|max:100',
-            'deskripsi' => 'required|string',
-            'materi'    => 'required|string',
+            'speaker_id' => 'nullable|exists:speakers,id',
+            'judul'      => 'required|string|max:255',
+            'kategori'   => 'required|string|max:100',
+            'durasi'     => 'required|string|max:100',
+            'deskripsi'  => 'required|string',
+            'materi'     => 'required|string',
         ]);
 
         $event->update($validated);
